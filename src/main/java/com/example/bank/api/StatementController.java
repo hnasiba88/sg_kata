@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.bank.api.dto.StatementLine;
 import com.example.bank.infrastructure.TransactionEntity;
 import com.example.bank.infrastructure.TransactionRepository;
+import io.swagger.v3.oas.annotations.Operation;
 
 /**
  * @author nasiba_huseynova
@@ -26,6 +27,7 @@ public class StatementController {
 		this.repository = repository;
 	}
 
+	@Operation(summary = "Get account statement with pagination and filtering")
 	@GetMapping("/statement")
 	public Page<StatementLine> getStatement(@RequestParam(required = false) String from,
 			@RequestParam(required = false) String to, @RequestParam(defaultValue = "0") int page,
