@@ -20,47 +20,30 @@ import com.example.bank.infrastructure.TransactionRepository;
 @RestController
 @RequestMapping("/account")
 public class StatementController {
-private final TransactionRepository repository;
+	private final TransactionRepository repository;
 
-    public StatementController(TransactionRepository repository) {
-        this.repository = repository;
-    }
+	public StatementController(TransactionRepository repository) {
+		this.repository = repository;
+	}
 
-    @GetMapping("/statement")
-    public Page<StatementLine> getStatement(
-            @RequestParam(required = false) String from,
-            @RequestParam(required = false) String to,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "5") int size
-    ) {
+	@GetMapping("/statement")
+	public Page<StatementLine> getStatement(@RequestParam(required = false) String from,
+			@RequestParam(required = false) String to, @RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "5") int size) {
+		Pageable pageable = PageRequest.of(page, size);
+		Page<TransactionEntity> result;
+		if (from != null && to != null) {
+			result = repository.findByDateBetween(LocalDate.parse(from), LocalDate.parse(to), pageable);
+		} else {
+			result = repository.findAllByOrderByDateDesc(pageable);
+		}
+		return result.map(this::toStatement);
+	}
 
-        Pageable pageable = PageRequest.of(page, size);
-
-        Page<TransactionEntity> result;
-
-        if (from != null && to != null) {
-            result = repository.findByDateBetween(
-                    LocalDate.parse(from),
-                    LocalDate.parse(to),
-                    pageable
-            );
-        } else {
-            result = repository.findAllByOrderByDateDesc(pageable);
-        }
-
-        return result.map(this::toStatement);
-    }
-
-    private StatementLine toStatement(TransactionEntity t) {
-        Integer credit = t.getOperation().equals("DEPOSIT") ? t.getAmount() : null;
-        Integer debit  = t.getOperation().equals("WITHDRAW") ? t.getAmount() : null;
-
-        return new StatementLine(
-                t.getDate(),
-                credit,
-                debit,
-                t.getBalance()
-        );
-    }
+	private StatementLine toStatement(TransactionEntity t) {
+		Integer credit = t.getOperation().equals("DEPOSIT") ? t.getAmount() : null;
+		Integer debit = t.getOperation().equals("WITHDRAW") ? t.getAmount() : null;
+		return new StatementLine(t.getDate(), credit, debit, t.getBalance());
+	}
 
 }

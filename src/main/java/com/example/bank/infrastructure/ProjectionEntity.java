@@ -1,6 +1,5 @@
 package com.example.bank.infrastructure;
 
-
 import javax.persistence.*;
 
 /**

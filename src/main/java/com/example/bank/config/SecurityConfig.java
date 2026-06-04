@@ -9,17 +9,15 @@ import org.springframework.security.web.SecurityFilterChain;
  * @author nasiba_huseynova
  *
  */
+
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+	@Bean
+	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
-        http
-            .csrf().disable()
-            .authorizeRequests()
-            .anyRequest().permitAll();
+		http.csrf().disable().authorizeRequests().anyRequest().permitAll();
 
-        return http.build();
-    }
+		return http.build();
+	}
 }
