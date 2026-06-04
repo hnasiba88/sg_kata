@@ -1,4 +1,10 @@
 Bank Account API – User Guide
+
+dev mode 
+1)mvn clean install
+2)mvn spring-boot:run
+
+
 Overview:
 This API allows deposit, withdrawal, balance check, statement viewing, filtering, pagination.
 Base URL:
